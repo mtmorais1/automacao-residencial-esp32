@@ -82,7 +82,7 @@ Projeto acadêmico – Automação Residencial Inteligente com ESP32.
 
  8. Simulação no Wokwi
 
-[Acessar simulação do projeto](https://wokwi.com/projects/481435168017247233 )
+[Acessar simulação do projeto](https://wokwi.com/projects/481441532790002689 )
 
 
 
