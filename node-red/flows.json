@@ -1,0 +1,704 @@
+[
+    {
+        "id": "f6f2187d.f17ca8",
+        "type": "tab",
+        "label": "Flow 1",
+        "disabled": false,
+        "info": ""
+    },
+    {
+        "id": "tab_auto_esp32",
+        "type": "tab",
+        "label": "Automação Residencial ESP32",
+        "disabled": false,
+        "info": "Fluxo MQTT + SQLite + Dashboard 2.0 para o projeto ESP32."
+    },
+    {
+        "id": "e1ac65d1a2c45358",
+        "type": "tab",
+        "label": "Fluxo 1",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "84bce017e556205a",
+        "type": "tab",
+        "label": "Fluxo 2",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "9c71e99824dc86b0",
+        "type": "mqtt-broker",
+        "name": "Mosquitto local",
+        "broker": "EMQX público",
+        "port": 1883,
+        "clientid": "",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": 4,
+        "keepalive": 60,
+        "cleansession": true,
+        "autoUnsubscribe": true,
+        "birthTopic": "",
+        "birthQos": "0",
+        "birthRetain": "false",
+        "birthPayload": "",
+        "birthMsg": {},
+        "closeTopic": "",
+        "closeQos": "0",
+        "closeRetain": "false",
+        "closePayload": "",
+        "closeMsg": {},
+        "willTopic": "",
+        "willQos": "0",
+        "willRetain": "false",
+        "willPayload": "",
+        "willMsg": {},
+        "userProps": "",
+        "sessionExpiry": ""
+    },
+    {
+        "id": "5637de87dfaee274",
+        "type": "mqtt-broker",
+        "name": "EMQX público",
+        "broker": "broker.emqx.io",
+        "port": 1883,
+        "clientid": "",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": 4,
+        "keepalive": 60,
+        "cleansession": true,
+        "autoUnsubscribe": true,
+        "birthTopic": "",
+        "birthQos": "0",
+        "birthRetain": "false",
+        "birthPayload": "",
+        "birthMsg": {},
+        "closeTopic": "",
+        "closeQos": "0",
+        "closeRetain": "false",
+        "closePayload": "",
+        "closeMsg": {},
+        "willTopic": "",
+        "willQos": "0",
+        "willRetain": "false",
+        "willPayload": "",
+        "willMsg": {},
+        "userProps": "",
+        "sessionExpiry": ""
+    },
+    {
+        "id": "803d0daa1db8eac0",
+        "type": "sqlitedb",
+        "db": "/data/automacao.db",
+        "mode": "RWC"
+    },
+    {
+        "id": "mqtt_emqx_cfg",
+        "type": "mqtt-broker",
+        "name": "EMQX público",
+        "broker": "broker.emqx.io",
+        "port": "1883",
+        "clientid": "nodered_automacao_esp32_84a2",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": "4",
+        "keepalive": "60",
+        "cleansession": true,
+        "autoUnsubscribe": true,
+        "birthTopic": "",
+        "birthQos": "0",
+        "birthPayload": "",
+        "closeTopic": "",
+        "closeQos": "0",
+        "closePayload": "",
+        "willTopic": "",
+        "willQos": "0",
+        "willPayload": "",
+        "userProps": "",
+        "sessionExpiry": ""
+    },
+    {
+        "id": "sqlite_db_auto",
+        "type": "sqlitedb",
+        "db": "/data/automacao.db",
+        "mode": "RWC"
+    },
+    {
+        "id": "ui_base_auto",
+        "type": "ui-base",
+        "name": "Automação Residencial",
+        "path": "/dashboard",
+        "appIcon": "home",
+        "includeClientData": true,
+        "acceptsClientConfig": [
+            "ui-control",
+            "ui-notification"
+        ],
+        "showPathInSidebar": false,
+        "headerContent": "page",
+        "navigationStyle": "default",
+        "titleBarStyle": "default",
+        "showReconnectNotification": true,
+        "notificationDisplayTime": 1,
+        "showDisconnectNotification": true,
+        "allowInstall": false
+    },
+    {
+        "id": "ui_theme_auto",
+        "type": "ui-theme",
+        "name": "Tema padrão",
+        "colors": {
+            "surface": "#ffffff",
+            "primary": "#0094CE",
+            "bgPage": "#eeeeee",
+            "groupBg": "#ffffff",
+            "groupOutline": "#cccccc"
+        },
+        "sizes": {
+            "density": "default",
+            "pagePadding": "12px",
+            "groupGap": "12px",
+            "groupBorderRadius": "4px",
+            "widgetGap": "12px"
+        }
+    },
+    {
+        "id": "ui_page_auto",
+        "type": "ui-page",
+        "name": "Monitoramento",
+        "ui": "ui_base_auto",
+        "path": "/monitoramento",
+        "icon": "home",
+        "layout": "grid",
+        "theme": "ui_theme_auto",
+        "breakpoints": [
+            {
+                "name": "Default",
+                "px": "0",
+                "cols": "3"
+            },
+            {
+                "name": "Tablet",
+                "px": "576",
+                "cols": "6"
+            },
+            {
+                "name": "Desktop",
+                "px": "1024",
+                "cols": "12"
+            }
+        ],
+        "order": 1,
+        "className": ""
+    },
+    {
+        "id": "ui_group_sensores",
+        "type": "ui-group",
+        "name": "Sensores",
+        "page": "ui_page_auto",
+        "width": "6",
+        "height": "1",
+        "order": 1,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false"
+    },
+    {
+        "id": "ui_group_controle",
+        "type": "ui-group",
+        "name": "Controle da iluminação",
+        "page": "ui_page_auto",
+        "width": "6",
+        "height": "1",
+        "order": 2,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false"
+    },
+    {
+        "id": "3cc11d24.ff01a2",
+        "type": "comment",
+        "z": "f6f2187d.f17ca8",
+        "name": "WARNING: please check you have started this container with a volume that is mounted to /data\\n otherwise any flow changes are lost when you redeploy or upgrade the container\\n (e.g. upgrade to a more recent node-red docker image).\\n  If you are using named volumes you can ignore this warning.\\n Double click or see info side panel to learn how to start Node-RED in Docker to save your work",
+        "info": "\nTo start docker with a bind mount volume (-v option), for example:\n\n```\ndocker run -it -p 1880:1880 -v /home/user/node_red_data:/data --name mynodered nodered/node-red\n```\n\nwhere `/home/user/node_red_data` is a directory on your host machine where you want to store your flows.\n\nIf you do not do this then you can experiment and redploy flows, but if you restart or upgrade the container the flows will be disconnected and lost. \n\nThey will still exist in a hidden data volume, which can be recovered using standard docker techniques, but that is much more complex than just starting with a named volume as described above.",
+        "x": 350,
+        "y": 80,
+        "wires": []
+    },
+    {
+        "id": "a16c69886c65dcbd",
+        "type": "mqtt in",
+        "z": "f6f2187d.f17ca8",
+        "name": "",
+        "topic": "automacao_esp32_84a2/#",
+        "qos": "0",
+        "datatype": "auto-detect",
+        "broker": "5637de87dfaee274",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 750,
+        "y": 400,
+        "wires": [
+            [
+                "14e35ff4f8b3af89"
+            ]
+        ]
+    },
+    {
+        "id": "14e35ff4f8b3af89",
+        "type": "debug",
+        "z": "f6f2187d.f17ca8",
+        "name": "debug 1",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1040,
+        "y": 400,
+        "wires": []
+    },
+    {
+        "id": "79263048cf95a1ab",
+        "type": "inject",
+        "z": "f6f2187d.f17ca8",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "test mqtt",
+        "payloadType": "str",
+        "x": 180,
+        "y": 500,
+        "wires": [
+            [
+                "c60dfda98f327ef5"
+            ]
+        ]
+    },
+    {
+        "id": "c60dfda98f327ef5",
+        "type": "mqtt out",
+        "z": "f6f2187d.f17ca8",
+        "name": "",
+        "topic": "casa/teste",
+        "qos": "",
+        "retain": "",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "5637de87dfaee274",
+        "x": 370,
+        "y": 500,
+        "wires": []
+    },
+    {
+        "id": "1453fa55aea07889",
+        "type": "sqlite",
+        "z": "f6f2187d.f17ca8",
+        "mydb": "803d0daa1db8eac0",
+        "sqlquery": "fixed",
+        "sql": "CREATE TABLE IF NOT EXISTS sensores (\n    id INTEGER PRIMARY KEY AUTOINCREMENT,\n    temperatura REAL,\n    umidade REAL,\n    luminosidade INTEGER,\n    presenca INTEGER,\n    iluminacao TEXT,\n    data_hora DATETIME DEFAULT CURRENT_TIMESTAMP\n);",
+        "name": "Banco Automacao",
+        "x": 670,
+        "y": 560,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "35629ffd1747bd38",
+        "type": "function",
+        "z": "f6f2187d.f17ca8",
+        "name": "function 1",
+        "func": "let topico = msg.topic;\nlet valor = Number(msg.payload);\n\nlet dados = {\n    temperatura: null,\n    umidade: null,\n    luminosidade: null,\n    presenca: null,\n    iluminacao: null\n};\n\nif (topico.endsWith(\"/temperatura\")) {\n    dados.temperatura = valor;\n} \nelse if (topico.endsWith(\"/umidade\")) {\n    dados.umidade = valor;\n}\nelse if (topico.endsWith(\"/luminosidade\")) {\n    dados.luminosidade = valor;\n}\nelse if (topico.endsWith(\"/presenca\")) {\n    dados.presenca = valor;\n}\nelse if (topico.endsWith(\"/iluminacao/estado\")) {\n    dados.iluminacao = msg.payload;\n}\nelse {\n    return null;\n}\n\nmsg.topic = `\nINSERT INTO sensores\n(temperatura, umidade, luminosidade, presenca, iluminacao)\nVALUES (?, ?, ?, ?, ?)\n`;\n\nmsg.payload = [\n    dados.temperatura,\n    dados.umidade,\n    dados.luminosidade,\n    dados.presenca,\n    dados.iluminacao\n];\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 600,
+        "y": 820,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "mqtt_sensor_in",
+        "type": "mqtt in",
+        "z": "tab_auto_esp32",
+        "name": "Receber sensores ESP32",
+        "topic": "automacao_esp32_84a2/#",
+        "qos": "0",
+        "datatype": "auto-detect",
+        "broker": "mqtt_emqx_cfg",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 170,
+        "y": 160,
+        "wires": [
+            [
+                "fn_processar_sensor"
+            ]
+        ]
+    },
+    {
+        "id": "fn_processar_sensor",
+        "type": "function",
+        "z": "tab_auto_esp32",
+        "name": "Organizar dados e preparar SQLite",
+        "func": "const base = 'automacao_esp32_84a2/';\nconst sufixo = msg.topic.startsWith(base) ? msg.topic.slice(base.length) : '';\nconst valor = String(msg.payload).trim();\nlet n = Number(valor);\nlet out = [null, null, null, null, null, null];\nif (sufixo === 'temperatura') {\n    flow.set('temperatura', n);\n    out[1] = {payload: n, topic: 'Temperatura (°C)'};\n} else if (sufixo === 'umidade') {\n    flow.set('umidade', n);\n    out[2] = {payload: n, topic: 'Umidade (%)'};\n} else if (sufixo === 'luminosidade') {\n    flow.set('luminosidade', n);\n    out[3] = {payload: n, topic: 'Luminosidade (ADC)'};\n} else if (sufixo === 'presenca') {\n    flow.set('presenca', n);\n    out[4] = {payload: n ? 'Detectada' : 'Sem movimento', topic: 'Presença'};\n} else if (sufixo === 'iluminacao/estado') {\n    flow.set('iluminacao', valor);\n    out[5] = {payload: valor, topic: 'Iluminação'};\n} else {\n    return null;\n}\nconst t = flow.get('temperatura');\nconst u = flow.get('umidade');\nconst l = flow.get('luminosidade');\nconst p = flow.get('presenca');\nconst luz = flow.get('iluminacao') || 'OFF';\nconst q = v => v === undefined || v === null || Number.isNaN(v) ? 'NULL' : String(v);\nconst safeLuz = luz.replace(/'/g, \"''\");\nmsg.topic = `INSERT INTO sensores (temperatura, umidade, luminosidade, presenca, iluminacao) VALUES (${q(t)}, ${q(u)}, ${q(l)}, ${q(p)}, '${safeLuz}')`;\nout[0] = msg;\nout[1] = out[1] || null;\nreturn out;",
+        "outputs": 6,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 470,
+        "y": 160,
+        "wires": [
+            [
+                "sqlite_insert"
+            ],
+            [
+                "ui_temp"
+            ],
+            [
+                "ui_umid"
+            ],
+            [
+                "ui_lum"
+            ],
+            [
+                "ui_pres"
+            ],
+            [
+                "ui_luz"
+            ]
+        ]
+    },
+    {
+        "id": "sqlite_create_table_once",
+        "type": "inject",
+        "z": "tab_auto_esp32",
+        "name": "Criar tabela (executar uma vez)",
+        "props": [
+            {
+                "p": "topic",
+                "v": "CREATE TABLE IF NOT EXISTS sensores (id INTEGER PRIMARY KEY AUTOINCREMENT, temperatura REAL, umidade REAL, luminosidade INTEGER, presenca INTEGER, iluminacao TEXT, data_hora DATETIME DEFAULT CURRENT_TIMESTAMP);",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": true,
+        "onceDelay": 1,
+        "topic": "",
+        "x": 210,
+        "y": 300,
+        "wires": [
+            [
+                "sqlite_create_table"
+            ]
+        ]
+    },
+    {
+        "id": "sqlite_create_table",
+        "type": "sqlite",
+        "z": "tab_auto_esp32",
+        "mydb": "sqlite_db_auto",
+        "sqlquery": "msg.topic",
+        "sql": "",
+        "name": "Criar tabela SQLite",
+        "x": 500,
+        "y": 300,
+        "wires": [
+            [
+                "debug_sqlite"
+            ]
+        ]
+    },
+    {
+        "id": "sqlite_insert",
+        "type": "sqlite",
+        "z": "tab_auto_esp32",
+        "mydb": "sqlite_db_auto",
+        "sqlquery": "msg.topic",
+        "sql": "",
+        "name": "Salvar leitura no SQLite",
+        "x": 760,
+        "y": 160,
+        "wires": [
+            [
+                "debug_sqlite"
+            ]
+        ]
+    },
+    {
+        "id": "debug_sqlite",
+        "type": "debug",
+        "z": "tab_auto_esp32",
+        "name": "Retorno SQLite",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "true",
+        "targetType": "full",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 990,
+        "y": 300,
+        "wires": []
+    },
+    {
+        "id": "mqtt_command_out",
+        "type": "mqtt out",
+        "z": "tab_auto_esp32",
+        "name": "Enviar comando ao ESP32",
+        "topic": "automacao_esp32_84a2/iluminacao/comando",
+        "qos": "0",
+        "retain": "false",
+        "broker": "mqtt_emqx_cfg",
+        "x": 800,
+        "y": 500,
+        "wires": []
+    },
+    {
+        "id": "ui_temp",
+        "type": "ui-text",
+        "z": "tab_auto_esp32",
+        "group": "ui_group_sensores",
+        "order": 1,
+        "width": 3,
+        "height": 1,
+        "name": "Temperatura",
+        "label": "Temperatura",
+        "format": "{{msg.payload}} °C",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "",
+        "className": "",
+        "x": 760,
+        "y": 40,
+        "wires": []
+    },
+    {
+        "id": "ui_umid",
+        "type": "ui-text",
+        "z": "tab_auto_esp32",
+        "group": "ui_group_sensores",
+        "order": 2,
+        "width": 3,
+        "height": 1,
+        "name": "Umidade",
+        "label": "Umidade",
+        "format": "{{msg.payload}} %",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "",
+        "className": "",
+        "x": 760,
+        "y": 80,
+        "wires": []
+    },
+    {
+        "id": "ui_lum",
+        "type": "ui-text",
+        "z": "tab_auto_esp32",
+        "group": "ui_group_sensores",
+        "order": 3,
+        "width": 3,
+        "height": 1,
+        "name": "Luminosidade",
+        "label": "Luminosidade (ADC)",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "",
+        "className": "",
+        "x": 760,
+        "y": 120,
+        "wires": []
+    },
+    {
+        "id": "ui_pres",
+        "type": "ui-text",
+        "z": "tab_auto_esp32",
+        "group": "ui_group_sensores",
+        "order": 4,
+        "width": 3,
+        "height": 1,
+        "name": "Presença",
+        "label": "Presença",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "",
+        "className": "",
+        "x": 760,
+        "y": 200,
+        "wires": []
+    },
+    {
+        "id": "ui_luz",
+        "type": "ui-text",
+        "z": "tab_auto_esp32",
+        "group": "ui_group_sensores",
+        "order": 5,
+        "width": 3,
+        "height": 1,
+        "name": "Iluminação",
+        "label": "Iluminação",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "",
+        "className": "",
+        "x": 760,
+        "y": 240,
+        "wires": []
+    },
+    {
+        "id": "ui_btn_on",
+        "type": "ui-button",
+        "z": "tab_auto_esp32",
+        "group": "ui_group_controle",
+        "name": "Ligar luz",
+        "label": "Ligar",
+        "order": 1,
+        "width": 2,
+        "height": 1,
+        "emulateClick": false,
+        "tooltip": "Ligar iluminação",
+        "color": "",
+        "bgcolor": "",
+        "className": "",
+        "icon": "lightbulb",
+        "iconPosition": "left",
+        "payload": "ON",
+        "payloadType": "str",
+        "topic": "",
+        "topicType": "str",
+        "buttonColor": "",
+        "textColor": "",
+        "iconColor": "",
+        "x": 190,
+        "y": 500,
+        "wires": [
+            [
+                "mqtt_command_out"
+            ]
+        ]
+    },
+    {
+        "id": "ui_btn_off",
+        "type": "ui-button",
+        "z": "tab_auto_esp32",
+        "group": "ui_group_controle",
+        "name": "Desligar luz",
+        "label": "Desligar",
+        "order": 2,
+        "width": 2,
+        "height": 1,
+        "emulateClick": false,
+        "tooltip": "Desligar iluminação",
+        "color": "",
+        "bgcolor": "",
+        "className": "",
+        "icon": "power",
+        "iconPosition": "left",
+        "payload": "OFF",
+        "payloadType": "str",
+        "topic": "",
+        "topicType": "str",
+        "buttonColor": "",
+        "textColor": "",
+        "iconColor": "",
+        "x": 200,
+        "y": 560,
+        "wires": [
+            [
+                "mqtt_command_out"
+            ]
+        ]
+    },
+    {
+        "id": "ui_btn_auto",
+        "type": "ui-button",
+        "z": "tab_auto_esp32",
+        "group": "ui_group_controle",
+        "name": "Modo automático",
+        "label": "Automático",
+        "order": 3,
+        "width": 2,
+        "height": 1,
+        "emulateClick": false,
+        "tooltip": "Retomar modo automático",
+        "color": "",
+        "bgcolor": "",
+        "className": "",
+        "icon": "refresh-cw",
+        "iconPosition": "left",
+        "payload": "AUTO",
+        "payloadType": "str",
+        "topic": "",
+        "topicType": "str",
+        "buttonColor": "",
+        "textColor": "",
+        "iconColor": "",
+        "x": 200,
+        "y": 620,
+        "wires": [
+            [
+                "mqtt_command_out"
+            ]
+        ]
+    },
+    {
+        "id": "d0d45a7438dfb04a",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "node-red-node-sqlite": "2.0.1",
+            "@flowfuse/node-red-dashboard": "1.37.0"
+        }
+    }
+]
