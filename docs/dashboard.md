@@ -1,19 +1,32 @@
+# Dashboard Node-RED
 
-Dashboard - Automação Residencial
+## Objetivo
+Permitir o monitoramento dos sensores e o controle da iluminação pelo computador.
 
-Objetivo
-Criar um painel de monitoramento e controle da automação residencial utilizando Node-RED.
+## Ferramentas utilizadas
+- Node-RED
+- Node-RED Dashboard 2.0 (FlowFuse)
+- Comunicação MQTT
 
- Funcionalidades previstas
-- Exibir temperatura em tempo real.
-- Exibir umidade do ambiente.
-- Exibir luminosidade.
-- Mostrar presença detectada.
-- Mostrar o estado da iluminação.
-- Permitir ligar e desligar a luz manualmente.
+## Informações do projeto
+O sistema recebe informações do ESP32, como temperatura, umidade, luminosidade e presença.
 
- Comunicação
-O dashboard utilizará MQTT para trocar informações com o ESP32.
+## Controles disponíveis
+- Ligar a iluminação.
+- Desligar a iluminação.
+- Ativar o modo automático.
 
- Status
-Planejado. O painel será desenvolvido e testado nas próximas etapas.
+## Funcionamento
+O ESP32 envia os dados dos sensores pelo MQTT. O Node-RED recebe essas informações e atualiza o Dashboard.
+
+O usuário também pode enviar comandos pelo painel para controlar a iluminação.
+
+## Testes realizados
+- [x] Abertura do Dashboard no computador.
+- [x] Atualização da presença após movimento no sensor PIR.
+- [x] Acionamento da iluminação pelo painel.
+- [x] Desligamento da iluminação pelo painel.
+- [x] Comunicação com o ESP32 pelo Wokwi.
+
+## Observação
+O Dashboard foi testado com a simulação Wokwi. A validação com o protótipo físico ainda está pendente.
