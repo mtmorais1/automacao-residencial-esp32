@@ -2,84 +2,187 @@
 from machine import Pin, ADC
 import dht
 import time
+import network
+import json
+from umqtt.simple import MQTTClient
 
-# LED
+# WIFI DO WOKWI
+SSID = "Wokwi-GUEST"
+PASSWORD = ""
+
+# MQTT
+BROKER = "broker.emqx.io"
+CLIENT_ID = "ESP32_Automacao_84a2"
+
+TOPICO_BASE = "automacao_esp32_84a2"
+
+TOPICO_TEMP = TOPICO_BASE + "/temperatura"
+TOPICO_UMID = TOPICO_BASE + "/umidade"
+TOPICO_LDR = TOPICO_BASE + "/luminosidade"
+TOPICO_PIR = TOPICO_BASE + "/presenca"
+TOPICO_LED = TOPICO_BASE + "/iluminacao/estado"
+TOPICO_COMANDO = TOPICO_BASE + "/iluminacao/comando"
+
+# COMPONENTES
 led = Pin(23, Pin.OUT)
-
-# Botao
 botao = Pin(18, Pin.IN, Pin.PULL_UP)
 
-# Sensor de luminosidade
 ldr = ADC(Pin(34))
 ldr.atten(ADC.ATTN_11DB)
 
-# Sensor de temperatura e umidade
 dht22 = dht.DHT22(Pin(15))
-
-# Sensor de presenca
 pir = Pin(27, Pin.IN)
 
-# Configuracoes
+# CONFIGURACOES
 ultimo_movimento = time.ticks_ms()
 tempo_luz = 10000
 
 luz_manual = False
 ultimo_estado_botao = 1
 
-while True:
-    luminosidade = ldr.read()
-    movimento = pir.value()
-    estado_botao = botao.value()
+cliente = None
+ultimo_envio = time.ticks_ms()
 
-    # Botao como interruptor
-    if estado_botao == 0 and ultimo_estado_botao == 1:
-        luz_manual = not luz_manual
-        time.sleep_ms(200)
+# CONECTAR WIFI
+wifi = network.WLAN(network.STA_IF)
+wifi.active(True)
 
-    ultimo_estado_botao = estado_botao
+print("Conectando ao Wi-Fi...")
 
-    # Identificar ambiente escuro
-    escuro = luminosidade > 1000
+wifi.connect(SSID, PASSWORD)
 
-    # Registrar movimento
-    if movimento == 1 and escuro:
-        ultimo_movimento = time.ticks_ms()
+while not wifi.isconnected():
+    time.sleep(1)
+    print("Aguardando Wi-Fi...")
 
-    tempo_passado = time.ticks_diff(
-        time.ticks_ms(), ultimo_movimento
+print("Wi-Fi conectado!")
+print(wifi.ifconfig())
+
+# COMANDOS RECEBIDOS PELO MQTT
+def receber_comando(topico, mensagem):
+    global luz_manual
+
+    comando = mensagem.decode().upper()
+
+    if comando == "ON":
+        luz_manual = True
+    elif comando == "OFF":
+        luz_manual = False
+    elif comando == "AUTO":
+        luz_manual = False
+
+    print("Comando recebido:", comando)
+
+# CONECTAR MQTT
+def conectar_mqtt():
+    global cliente
+
+    cliente = MQTTClient(
+        CLIENT_ID,
+        BROKER,
+        port=1883,
+        keepalive=60
     )
 
-    presenca_recente = tempo_passado < tempo_luz
+    cliente.set_callback(receber_comando)
+    cliente.connect()
+    cliente.subscribe(TOPICO_COMANDO)
 
-    # Controle da iluminacao
-    if luz_manual or (presenca_recente and escuro):
-        led.value(1)
-    else:
-        led.value(0)
+    print("MQTT conectado!")
+    print("Topico de comando:", TOPICO_COMANDO)
 
-    # Leitura de temperatura e umidade
+conectar_mqtt()
+
+# LOOP PRINCIPAL
+while True:
     try:
-        dht22.measure()
-        temperatura = dht22.temperature()
-        umidade = dht22.humidity()
+        cliente.check_msg()
 
-        print("Temperatura:", temperatura, "C")
-        print("Umidade:", umidade, "%")
+        luminosidade = ldr.read()
+        movimento = pir.value()
+        estado_botao = botao.value()
 
-    except OSError:
-        print("Erro na leitura do DHT22")
+        # BOTAO MANUAL
+        if estado_botao == 0 and ultimo_estado_botao == 1:
+            luz_manual = not luz_manual
+            time.sleep_ms(200)
 
-    # Informacoes dos sensores
-    print("Luminosidade:", luminosidade)
-    print("Ambiente escuro" if escuro else "Ambiente claro")
+        ultimo_estado_botao = estado_botao
 
-    if movimento == 1:
-        print("PRESENCA DETECTADA!")
-    else:
-        print("AMBIENTE SEM MOVIMENTO!")
+        # IDENTIFICAR AMBIENTE ESCURO
+        escuro = luminosidade > 1000
 
-    print("Luz manual:", "Ligada" if luz_manual else "Desligada")
-    print("LED:", "Ligado" if led.value() else "Desligado")
-    print("--------------------")
+        # DETECTAR MOVIMENTO
+        if movimento == 1 and escuro:
+            ultimo_movimento = time.ticks_ms()
 
-    time.sleep(0.2)
+        tempo_passado = time.ticks_diff(
+            time.ticks_ms(), ultimo_movimento
+        )
+
+        presenca_recente = tempo_passado < tempo_luz
+
+        # CONTROLE DA ILUMINACAO
+        if luz_manual or (presenca_recente and escuro):
+            led.value(1)
+        else:
+            led.value(0)
+
+        # TEMPERATURA E UMIDADE
+        try:
+            dht22.measure()
+            temperatura = dht22.temperature()
+            umidade = dht22.humidity()
+        except OSError:
+            temperatura = None
+            umidade = None
+
+        # PUBLICAR DADOS MQTT A CADA 2 SEGUNDOS
+        if time.ticks_diff(time.ticks_ms(), ultimo_envio) >= 2000:
+
+            cliente.publish(
+                TOPICO_LDR,
+                str(luminosidade)
+            )
+
+            cliente.publish(
+                TOPICO_PIR,
+                str(movimento)
+            )
+
+            cliente.publish(
+                TOPICO_LED,
+                "ON" if led.value() else "OFF"
+            )
+
+            if temperatura is not None:
+                cliente.publish(
+                    TOPICO_TEMP,
+                    str(temperatura)
+                )
+
+                cliente.publish(
+                    TOPICO_UMID,
+                    str(umidade)
+                )
+
+            ultimo_envio = time.ticks_ms()
+
+        # MONITOR SERIAL
+        print("Luminosidade:", luminosidade)
+        print("Presenca:", movimento)
+        print("Luz:", "Ligada" if led.value() else "Desligada")
+        print("Temperatura:", temperatura)
+        print("Umidade:", umidade)
+        print("--------------------")
+
+        time.sleep(0.2)
+
+    except Exception as erro:
+        print("Erro:", erro)
+        time.sleep(3)
+
+        try:
+            conectar_mqtt()
+        except Exception as erro:
+            print("Falha ao reconectar MQTT:", erro)
