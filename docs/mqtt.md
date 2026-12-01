@@ -1,24 +1,38 @@
+# Comunicação MQTT
 
- Comunicação MQTT
+## Objetivo
+Implementar a comunicação MQTT entre o ESP32 e o Node-RED para enviar informações dos sensores e receber comandos de controle da iluminação.
 
- Objetivo
-Implementar a comunicação MQTT entre o ESP32 e o Node-RED para permitir o monitoramento e controle da automação residencial.
+## Broker utilizado
+- Servidor: broker.emqx.io
+- Porta: 1883
+- Protocolo: MQTT
+- Biblioteca no ESP32: umqtt.simple
 
-Funcionamento previsto
-O ESP32 será responsável por:
-- Enviar a temperatura do ambiente.
-- Enviar a umidade do ambiente.
-- Enviar o nível de luminosidade.
-- Informar a detecção de presença.
-- Receber comandos para ligar e desligar a iluminação.
+## Tópicos MQTT
 
- Protocolo
-MQTT (Message Queuing Telemetry Transport).
+### Envio do ESP32 para o Node-RED
 
-Integração
-- ESP32: dispositivo responsável pela coleta de dados e controle.
-- Broker MQTT: responsável por distribuir as mensagens.
-- Node-RED: responsável pelo dashboard e gerenciamento das informações.
+| Tópico | Informação |
+|---|---|
+| automacao_esp32_84a2/temperatura | Temperatura |
+| automacao_esp32_84a2/umidade | Umidade |
+| automacao_esp32_84a2/luminosidade | Luminosidade |
+| automacao_esp32_84a2/presenca | Detecção de presença |
+| automacao_esp32_84a2/iluminacao/estado | Estado da iluminação |
 
- Status
-Planejado. A implementação e os testes serão realizados nas próximas etapas.
+### Envio do Node-RED para o ESP32
+
+| Tópico | Comando |
+|---|---|
+| automacao_esp32_84a2/iluminacao/comando | ON, OFF ou AUTO |
+
+## Funcionamento
+O ESP32 conecta-se à rede Wi-Fi do Wokwi e ao broker MQTT da EMQX.
+
+Os dados dos sensores são publicados a cada dois segundos. O Node-RED recebe essas informações e atualiza o Dashboard e o banco de dados SQLite.
+
+O Dashboard também permite enviar comandos para ligar, desligar ou colocar a iluminação em modo automático.
+
+## Testes realizados
+- [x] Conexão MQTT do
