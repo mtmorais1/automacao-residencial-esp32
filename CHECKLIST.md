@@ -1,40 +1,41 @@
-
- Checklist do Projeto
- Automação Residencial Inteligente com ESP32
+# Checklist do Projeto
+## Automação Residencial Inteligente com ESP32
 
 | Nº | Critério | Status |
 |---|---|---|
-| 1 | Entradas e saídas | Implementado na simulação |
-| 2 | Periférico dedicado (ADC e temporizador) | Implementado na simulação |
-| 3 | Comunicação MQTT | Pendente |
-| 4 | Banco de dados SQL (SQLite) | Pendente |
+| 1 | Entradas e saídas | Implementado e testado no Wokwi |
+| 2 | Periférico dedicado (ADC e temporizador) | ADC e temporizador implementados |
+| 3 | Comunicação MQTT | Implementada e testada |
+| 4 | Banco de dados SQL (SQLite) | Implementado e testado |
 | 5 | Simulação no Wokwi | Funcionando |
 | 6 | Protótipo físico em bancada | Pendente |
-| 7 | Dashboard Node-RED | Pendente |
+| 7 | Dashboard Node-RED | Implementado e testado |
 | 8 | Repositório GitHub | Em desenvolvimento |
 | 9 | Vídeo de apresentação | Pendente |
 
-Funcionalidades já testadas
+## Funcionalidades testadas
 
-- [x] Controle de iluminação por botão.
+- [x] Controle manual da iluminação pelo botão.
 - [x] Detecção de presença com sensor PIR.
-- [x] Identificação de luminosidade com sensor LDR.
+- [x] Identificação de luminosidade com LDR.
 - [x] Acionamento automático da iluminação.
 - [x] Temporizador de 10 segundos.
 - [x] Leitura de temperatura com DHT22.
 - [x] Leitura de umidade com DHT22.
-- [x] Monitoramento pelo monitor serial.
+- [x] Comunicação MQTT entre ESP32 e Node-RED.
+- [x] Monitoramento pelo Dashboard.
+- [x] Controle da iluminação pelo computador.
+- [x] Registro dos dados no SQLite.
 
- Próximas etapas
+## Próximas etapas
 
-- [ ] Implementar comunicação MQTT.
-- [ ] Integrar ESP32 com Node-RED.
-- [ ] Criar banco de dados SQLite.
-- [ ] Desenvolver dashboard.
-- [ ] Montar protótipo físico.
+- [ ] Montar o protótipo físico.
+- [ ] Integrar a lâmpada de 12 V com o relé.
 - [ ] Realizar testes em bancada.
-- [ ] Gravar vídeo de apresentação.
+- [ ] Registrar fotos e vídeos da montagem.
+- [ ] Finalizar a documentação.
+- [ ] Gravar o vídeo de apresentação.
 
-Observação
+## Observação
 
-O projeto está em desenvolvimento. Os itens serão atualizados conforme forem implementados e testados.
+A simulação e a integração com Node-RED foram testadas. A montagem física e seus testes ainda estão pendentes.
