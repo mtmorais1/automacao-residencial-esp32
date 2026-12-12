@@ -2,68 +2,65 @@ Automação Residencial Inteligente com ESP32
 
 Sobre o projeto
 
-Este projeto tem como objetivo desenvolver um sistema de automação residencial utilizando ESP32, sensores e comunicação MQTT, permitindo o controle e monitoramento inteligente da iluminação.
+Este projeto consiste no desenvolvimento de um sistema de automação residencial utilizando ESP32, sensores e comunicação MQTT.
 
-O sistema conta com uma simulação no Wokwi e um protótipo físico, além da integração com Node-RED e armazenamento de dados em SQLite.
+O sistema permite monitorar temperatura, umidade, luminosidade e presença, além de controlar a iluminação automaticamente ou manualmente.
+
+O projeto foi desenvolvido em duas versões: simulação no Wokwi e protótipo físico programado pelo Arduino IDE.
 
 Funcionalidades
 
 * Controle manual da iluminação por botão.
-* Detecção de presença com sensor PIR.
-* Detecção de luminosidade com sensor LDR.
+* Detecção de presença utilizando sensor PIR.
+* Monitoramento de luminosidade com LDR.
 * Acionamento automático do LED.
-* Temporizador de desligamento de 10 segundos.
 * Monitoramento de temperatura e umidade com DHT22.
-* Comunicação MQTT entre ESP32 e Node-RED.
-* Controle e monitoramento pelo Dashboard.
-* Armazenamento de informações no banco SQLite.
+* Comunicação MQTT para envio de dados e comandos.
+* Dashboard no Node-RED para monitoramento e controle.
+* Armazenamento de informações utilizando SQLite.
+* Simulação e testes no Wokwi.
 
-Componentes eletrônicos
+Componentes utilizados
 
 * ESP32 Dev Module
-* Sensor de presença PIR
-* Sensor de luminosidade LDR
-* Sensor de temperatura e umidade DHT22
-* Botão push button
+* Sensor PIR
+* Sensor LDR
+* Sensor DHT22
+* Botão
 * LED
 * Resistores
-* Protoboard
-* Jumpers e fios de conexão
+* Protoboard e fios jumper
 
 Tecnologias utilizadas
 
+* Arduino IDE
+* C++
 * ESP32
-* Arduino IDE / C++
 * Wokwi
 * MQTT
 * Node-RED
 * SQLite
 * Docker
 
-Estrutura do projeto
+Estrutura do repositório
 
-* codigo/ — código da simulação no Wokwi.
-* docs/ — documentação do projeto.
-* imagens/ — imagens do desenvolvimento e do protótipo.
-* node-red/ — arquivos do fluxo de automação.
-* CHECKLIST.md — acompanhamento das etapas do projeto.
+* codigo/ — códigos da simulação e do protótipo físico.
+* docs/ — documentação técnica do projeto.
+* imagens/ — pasta destinada aos registros visuais.
+* node-red/ — arquivos do fluxo do Node-RED.
+* CHECKLIST.md — acompanhamento dos requisitos do projeto.
 
-Observação: o código do Wokwi e o código utilizado no protótipo físico são mantidos separadamente.
 
-Simulação
-
-Projeto disponível no Wokwi:
-
-https://wokwi.com/projects/481441532790002689
+Visualizar projeto no Wokwi
 
 Protótipo físico
 
-O protótipo foi montado e testado utilizando o ESP32, LED, sensores e demais componentes eletrônicos do projeto.
+O protótipo físico foi montado utilizando o ESP32 e os sensores descritos neste projeto. Os testes de funcionamento foram realizados com sucesso.
 
-Demonstração
+Apresentação
 
-O vídeo de apresentação demonstra o funcionamento do sistema e suas principais funcionalidades.
+O vídeo de apresentação do projeto foi gravado, demonstrando o funcionamento e os recursos desenvolvidos.
 
 Status do projeto
 
-Projeto desenvolvido, com simulação, protótipo físico, comunicação MQTT, Dashboard Node-RED e banco de dados SQLite implementados e testados.
+Projeto desenvolvido, implementado e testado, contemplando simulação, protótipo físico, comunicação MQTT, dashboard e armazenamento em banco de dados.
