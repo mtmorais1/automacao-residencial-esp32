@@ -1,50 +1,69 @@
-# Automação Residencial Inteligente com ESP32
+Automação Residencial Inteligente com ESP32
 
-## Sobre o projeto
-Este projeto tem como objetivo desenvolver um sistema de automação residencial utilizando ESP32, sensores e comunicação MQTT.
+Sobre o projeto
 
-O sistema permite controlar a iluminação automaticamente de acordo com a presença de pessoas e a luminosidade do ambiente, além de permitir o controle pelo computador.
+Este projeto tem como objetivo desenvolver um sistema de automação residencial utilizando ESP32, sensores e comunicação MQTT, permitindo o controle e monitoramento inteligente da iluminação.
 
-## Simulação no Wokwi
-[Acessar a simulação do projeto](https://wokwi.com/projects/481441532790002689)
+O sistema conta com uma simulação no Wokwi e um protótipo físico, além da integração com Node-RED e armazenamento de dados em SQLite.
 
-## Componentes utilizados
-- ESP32
-- Sensor de presença PIR
-- Sensor de luminosidade LDR
-- Sensor de temperatura e umidade DHT22
-- LED
-- Botão
-- Resistor de 220 Ω
+Funcionalidades
 
-## Funcionalidades
-- Acionamento automático da iluminação.
-- Detecção de presença.
-- Identificação da luminosidade.
-- Controle manual por botão.
-- Monitoramento de temperatura e umidade.
-- Controle da iluminação pelo Dashboard Node-RED.
-- Comunicação MQTT.
-- Armazenamento de dados em SQLite.
+* Controle manual da iluminação por botão.
+* Detecção de presença com sensor PIR.
+* Detecção de luminosidade com sensor LDR.
+* Acionamento automático do LED.
+* Temporizador de desligamento de 10 segundos.
+* Monitoramento de temperatura e umidade com DHT22.
+* Comunicação MQTT entre ESP32 e Node-RED.
+* Controle e monitoramento pelo Dashboard.
+* Armazenamento de informações no banco SQLite.
 
-## Tecnologias utilizadas
-- MicroPython
-- ESP32
-- Wokwi
-- MQTT
-- Node-RED
-- SQLite
-- GitHub
+Componentes eletrônicos
 
-## Estrutura do repositório
-- `codigo/`: código do ESP32.
-- `docs/`: documentação do projeto.
-- `imagens/`: imagens e registros da montagem.
+* ESP32 Dev Module
+* Sensor de presença PIR
+* Sensor de luminosidade LDR
+* Sensor de temperatura e umidade DHT22
+* Botão push button
+* LED
+* Resistores
+* Protoboard
+* Jumpers e fios de conexão
 
-## Situação atual
-A simulação no Wokwi, a comunicação MQTT, o Dashboard e o banco de dados foram testados com sucesso.
+Tecnologias utilizadas
 
-A montagem do protótipo físico ainda está pendente.
+* ESP32
+* Arduino IDE / C++
+* Wokwi
+* MQTT
+* Node-RED
+* SQLite
+* Docker
 
-## Autor
-Projeto acadêmico desenvolvido para a disciplina de Engenharia Elétrica.
+Estrutura do projeto
+
+* codigo/ — código da simulação no Wokwi.
+* docs/ — documentação do projeto.
+* imagens/ — imagens do desenvolvimento e do protótipo.
+* node-red/ — arquivos do fluxo de automação.
+* CHECKLIST.md — acompanhamento das etapas do projeto.
+
+Observação: o código do Wokwi e o código utilizado no protótipo físico são mantidos separadamente.
+
+Simulação
+
+Projeto disponível no Wokwi:
+
+https://wokwi.com/projects/481441532790002689
+
+Protótipo físico
+
+O protótipo foi montado e testado utilizando o ESP32, LED, sensores e demais componentes eletrônicos do projeto.
+
+Demonstração
+
+O vídeo de apresentação demonstra o funcionamento do sistema e suas principais funcionalidades.
+
+Status do projeto
+
+Projeto desenvolvido, com simulação, protótipo físico, comunicação MQTT, Dashboard Node-RED e banco de dados SQLite implementados e testados.
