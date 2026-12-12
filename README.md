@@ -52,6 +52,7 @@ Estrutura do repositório
 
 
 Visualizar projeto no Wokwi
+https://wokwi.com/projects/481441532790002689
 
 Protótipo físico
 
