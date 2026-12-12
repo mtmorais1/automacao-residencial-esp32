@@ -1,46 +1,38 @@
- Checklist do Projeto
+Checklist do Projeto — Automação Residencial Inteligente com ESP32
 
-Automação Residencial Inteligente com ESP32
+Requisitos do projeto
 
-Nº	Critério	Status
-1	Entradas e saídas	Concluído e testado no Wokwi e protótipo físico
-2	Periférico dedicado (ADC e temporizador)	Implementado
-3	Comunicação MQTT	Implementada e testada
-4	Banco de dados SQL (SQLite)	Implementado e testado
-5	Simulação no Wokwi	Funcionando
-6	Protótipo físico em bancada	Montado e testado
-7	Dashboard Node-RED	Implementado e testado
-8	Repositório GitHub	Em atualização
-9	Vídeo de apresentação	Gravado
+* [x]	Implementar entradas e saídas utilizando ESP32.
+* [x]	Utilizar periféricos e recursos do microcontrolador (ADC e temporização).
+* [x]	Implementar comunicação MQTT.
+* [x]	Integrar o Node-RED com banco de dados SQLite.
+* [x]	Desenvolver e testar a simulação no Wokwi.
+* [x]	Montar e testar o protótipo físico.
+* [x]	Desenvolver o dashboard no Node-RED.
+* [x]	Organizar os códigos e a documentação no GitHub.
+* [x]	Gravar o vídeo de apresentação do projeto.
 
-Funcionalidades testadas
+Funcionalidades desenvolvidas
 
-* [x]	Controle manual da iluminação pelo botão.
+* [x]	Controle manual da iluminação por botão.
 * [x]	Detecção de presença com sensor PIR.
-* [x]	Identificação de luminosidade com LDR.
-* [x]	Acionamento automático da iluminação.
-* [x]	Temporizador de 10 segundos.
-* [x]	Leitura de temperatura com DHT22.
-* [x]	Leitura de umidade com DHT22.
-* [x]	Comunicação MQTT entre ESP32 e Node-RED.
-* [x]	Monitoramento pelo Dashboard.
-* [x]	Controle da iluminação pelo computador.
-* [x]	Registro dos dados no SQLite.
-* [x]	Montagem do protótipo físico.
-* [x]	Testes com os componentes físicos.
-* [x]	Gravação do vídeo de apresentação.
+* [x]	Leitura de luminosidade com sensor LDR.
+* [x]	Controle automático da iluminação.
+* [x]	Monitoramento de temperatura e umidade com DHT22.
+* [x]	Comunicação MQTT para envio de dados.
+* [x]	Controle e monitoramento pelo dashboard Node-RED.
+* [x]	Armazenamento de dados no SQLite.
+* [x]	Simulação no Wokwi.
+* [x]	Protótipo físico com ESP32.
 
-Próximas etapas
+Arquivos do projeto
 
-* [ ]	Atualizar o código da simulação Wokwi.
-* [ ]	Adicionar o código final utilizado na Arduino IDE.
-* [ ]	Atualizar a documentação.
-* [ ]	Adicionar fotos do protótipo físico.
-* [ ]	Revisar os arquivos do Node-RED.
-* [ ]	Conferir todos os requisitos para entrega.
+* [x]	Código da simulação Wokwi.
+* [x]	Código do protótipo físico (esp32_fisico.ino).
+* [x]	Fluxos do Node-RED.
+* [x]	Documentação técnica.
+* [x]	README atualizado.
 
-Observação
+Status final
 
-O projeto foi desenvolvido utilizando ESP32, simulação no Wokwi e protótipo físico em bancada. A comunicação MQTT integra o ESP32 ao Node-RED, que realiza o monitoramento, controle e armazenamento dos dados no banco SQLite.
-
-O vídeo de apresentação já foi gravado. O repositório GitHub está em fase de atualização para documentar a versão final do projeto.
+Projeto desenvolvido e testado, com simulação, protótipo físico, comunicação MQTT, dashboard Node-RED e integração com SQLite.
